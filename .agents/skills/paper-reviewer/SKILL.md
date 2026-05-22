@@ -34,7 +34,7 @@ The pipeline stages are:
 4. Render run-specific prompts into `work/<paper_id>/prompts/`.
 5. Launch preflight reviewers from `config/reviewers.json`.
 6. Validate preflight JSON and stop on blocking parser-quality failures.
-7. By default, if parser-quality preflight reports high- or medium-severity parser artifacts, run `scripts/run_parser_repair_agent.py` in overlay mode and write `work/<paper_id>/repair/parser_repair_notes.md` plus narrow repaired overlay artifacts.
+7. If `--parser-repair overlay` is requested and parser-quality preflight reports high- or medium-severity parser artifacts, run `scripts/run_parser_repair_agent.py` in overlay mode and write `work/<paper_id>/repair/parser_repair_notes.md` plus narrow repaired overlay artifacts.
 8. In dynamic mode, run the reviewer selector and write `work/<paper_id>/selection/reviewer_selection.json`.
 9. Write the active run roster to `work/<paper_id>/selection/selected_reviewers.json`.
 10. Rerender prompts using the selected reviewer roster and parser repair notes when present.
@@ -46,7 +46,7 @@ The pipeline stages are:
 16. Smoke-check the final report with `scripts/check_final_report.py --bundle work/<paper_id>/editor/normalized_bundle.json`.
 
 Use `--reviewer-selection static` only when all enabled review-stage reviewers should run.
-Use `--parser-repair off` only when parser repair should be skipped for a faster or cheaper run. Use `--parser-repair plan` when parser-quality issues should be converted into reviewer-facing guidance without writing overlay artifacts.
+Parser repair is off by default. Use `--parser-repair overlay` when parser-quality issues should produce reviewer-facing guidance plus narrow repaired overlay artifacts. Use `--parser-repair plan` when parser-quality issues should be converted into reviewer-facing guidance without writing overlay artifacts.
 
 ## Editor-only refresh
 If parsed artifacts, reviewer JSON files, `work/<paper_id>/selection/selected_reviewers.json`, and `work/<paper_id>/editor/normalized_bundle.json` already exist, rerun only the editor when the change is limited to editor prompt/report presentation:

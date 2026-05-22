@@ -545,11 +545,10 @@ def main() -> int:
     parser.add_argument(
         "--parser-repair",
         choices=["off", "plan", "overlay"],
-        default="overlay",
+        default="off",
         help=(
-            "Parser repair mode after parser-quality preflight. Default: overlay. "
-            "plan writes reviewer guidance; overlay also writes narrow repaired overlay artifacts; "
-            "off skips parser repair."
+            "Optionally run parser repair after parser-quality preflight. Default: off. "
+            "plan writes reviewer guidance; overlay also writes narrow repaired overlay artifacts."
         ),
     )
     parser.add_argument(

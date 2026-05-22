@@ -194,7 +194,7 @@ It should not be described as fully fixing parser issues. In the successful synt
 
 ## Recommendation
 
-Incorporate the parser repair planner and overlay repair mode into the default reviewer workflow, while preserving `--parser-repair off` for faster or cheaper runs and `--parser-repair plan` for guidance-only repair.
+Keep parser repair opt-in for the default reviewer workflow. Use `--parser-repair overlay` when the run should include reviewer guidance plus narrow overlay artifacts, and `--parser-repair plan` for guidance-only repair.
 
 Use it when:
 
